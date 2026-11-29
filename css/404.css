@@ -1,0 +1,46 @@
+/* An inline version of the site's About panel, not a miniature zine page. */
+.error-main {
+  flex: 1;
+  display: grid;
+  place-items: center;
+  padding: clamp(1.5rem, 5vh, 3.5rem) 0;
+}
+.error-panel {
+  width: min(39rem, 100%);
+  overflow: hidden;
+  background: #fff;
+  color: var(--app-text);
+  border: 1px solid var(--paper-border);
+  border-radius: 0.5rem;
+  box-shadow: var(--dialog-shadow);
+  transform: translateY(-5rem);
+}
+.error-body .app-header {
+  padding-bottom: 0;
+}
+.error-panel-body {
+  overflow: visible;
+}
+.error-code {
+  margin-bottom: 0.65rem !important;
+  color: var(--app-secondary);
+  font-size: 0.875rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+.error-return {
+  display: inline-block;
+  margin-top: 1.5rem;
+  text-decoration: none !important;
+  font-size: 0.875rem;
+}
+.error-return:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 3px;
+}
+@media (max-height: 650px) {
+  .error-panel {
+    transform: none;
+  }
+}

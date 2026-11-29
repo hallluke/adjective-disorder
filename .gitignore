@@ -1,0 +1,20 @@
+# macOS and other local filesystem metadata
+
+.DS_Store
+\*\*/.DS_Store
+\_\_MACOSX/
+Thumbs.db
+
+# Local drafting and development materials (not published)
+
+working/
+demo.html
+assets/numbered_fold_proof.pdf
+assets/How to fold a4 layout.pdf
+
+# Local editor and temporary files
+
+.vscode/
+.idea/
+_.swp
+_~

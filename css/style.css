@@ -1,0 +1,1640 @@
+/* Publication fonts are self-hosted; paths are relative to this stylesheet. */
+
+@font-face {
+  font-family: "Manrope";
+  src: url("../assets/fonts/Manrope[wght].ttf") format("truetype");
+  font-style: normal;
+  font-weight: 200 800;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Zilla Slab";
+  src: url("../assets/fonts/ZillaSlab-Regular.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Zilla Slab";
+  src: url("../assets/fonts/ZillaSlab-SemiBold.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Courier Prime";
+  src: url("../assets/fonts/CourierPrime-Regular.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Courier Prime";
+  src: url("../assets/fonts/CourierPrime-Bold.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Courier Prime Code Numerals";
+  src: url("../assets/fonts/CourierPrimeCode-Regular.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  unicode-range: U+0030-0039; /* Targets 0-9 only */
+}
+
+/* Website and publication colour systems are intentionally separate. */
+:root {
+  /* Website: cool neutral surfaces with a restrained blue-lilac accent. */
+  --app-bg: #f7f8fc;
+  --app-text: #293247;
+  --app-muted: #59657c;
+  --app-secondary: #65728a;
+  --app-rule: #e1e6f0;
+  --app-accent: #a8bce8;
+  --focus-ring: #526fbb;
+
+  /* Website inputs and buttons. */
+  --control-bg: #ffffff;
+  --control-text: #293247;
+  --control-border: #c9d3e5;
+  --control-hover: #edf1fa;
+  --control-primary-bg: #b7c5e8;
+  --control-primary-text: #25314a;
+  --control-primary-hover: #a5b7e1;
+  --input-border: #b8c5de;
+  --input-bg: #ffffff;
+
+  /* Dialog-specific colours */
+  --dialog-backdrop: rgb(25 35 56 / 0.68);
+  --dialog-shadow: 0 18px 65px rgb(30 42 69 / 0.2);
+
+  /* The printed zine: independent of website accent colours. */
+  --paper-bg: #ffffff;
+  --paper-text: #222222;
+  --paper-muted: #666666;
+  --paper-border: #cfd3dc;
+  --paper-shadow: 0 1px 3px rgb(39 49 76 / 0.14), 0 8px 20px rgb(39 49 76 / 0.1);
+  --paper-heading-rule: #bcbcbc;
+  --paper-footer-rule: #bcbcbc;
+
+  /* System UI deliberately contrasts with the publication's typewriter/slab fonts. */
+  --font-ui:
+    "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial,
+    sans-serif;
+  --font-zine-body: "Courier Prime Code Numerals", "Courier Prime", "Courier New", monospace;
+  --font-zine-display: "Zilla Slab", Georgia, serif;
+  --font-zine-meta: "Courier Prime Code Numerals", "Courier Prime", "Courier New", monospace;
+}
+/* Website shell and controls. Publication rules begin below. */
+:root {
+  font-family: var(--font-ui);
+  color: var(--app-text);
+  background: var(--app-bg);
+  font-synthesis: none;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+}
+button,
+input {
+  font: inherit;
+}
+button {
+  cursor: pointer;
+}
+button:focus-visible,
+input:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 3px;
+}
+.app-shell {
+  width: min(1100px, 100%);
+  min-height: 100svh;
+  margin: auto;
+  padding: clamp(0.75rem, 1.5vw, 1.5rem) clamp(1rem, 3vw, 2.375rem);
+  display: flex;
+  flex-direction: column;
+}
+.app-header {
+  display: flex;
+  gap: 20px;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding-bottom: 1rem;
+}
+.app-heading {
+  min-width: 0;
+}
+/* Website controls are visible without covering or shrinking the booklet. */
+.header-seed-form {
+  display: flex;
+  flex: 0 1 17rem;
+  flex-direction: column;
+  min-width: 0;
+}
+.header-seed-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.5rem;
+  width: 100%;
+}
+.header-seed-actions input {
+  grid-column: 1 / -1;
+  width: 100%;
+  min-width: 0;
+  max-width: none;
+  border: 1px solid var(--input-border);
+  border-radius: 0.5rem;
+  padding: 0.625rem 0.75rem;
+  font-size: 0.875rem;
+  color: var(--control-text);
+  background: var(--input-bg);
+}
+.header-seed-actions .app-button {
+  width: 100%;
+  min-width: 0;
+  font-size: 0.875rem;
+  white-space: nowrap;
+}
+.app-eyebrow {
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.075em;
+  color: var(--app-text);
+  text-transform: uppercase;
+}
+h1 {
+  display: table;
+  font-size: clamp(1.9rem, 3.6vw, 2.65rem);
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: -0.025em;
+  margin: 0.2rem 0 0.95rem;
+  position: relative;
+}
+h1::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -0.4rem;
+  width: 90%;
+  height: 0.55rem;
+  border-radius: 0.15rem;
+  background: var(--app-accent);
+  z-index: -1;
+}
+h1::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -0.85rem;
+  width: 75%;
+  height: 0.25rem;
+  border-radius: 0.1rem;
+  background: var(--app-accent);
+  z-index: -1;
+}
+.app-header p {
+  margin: 0;
+  font-size: 1rem;
+  color: var(--app-text);
+  letter-spacing: 0.012em;
+}
+.app-button,
+.app-icon-button {
+  border: 1px solid var(--control-border);
+  background: var(--control-bg);
+  color: var(--control-text);
+  border-radius: 8px;
+  padding: 9px 12px;
+  font-weight: 600;
+}
+.app-button:hover:not(:disabled),
+.app-icon-button:hover {
+  background: var(--control-hover);
+}
+.app-button:disabled {
+  opacity: 0.32;
+  cursor: default;
+}
+.header-seed-form .app-button span {
+  padding-right: 0.1em;
+}
+.header-seed-form .app-button:not(.primary) span {
+  position: relative;
+  top: 0.1em;
+}
+.reader {
+  border-top: 0;
+  padding-top: 0;
+}
+.booklet-stage {
+  display: grid;
+  align-items: start;
+  justify-items: center;
+  padding: 1rem 0;
+}
+.booklet {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  gap: 4px;
+  align-items: stretch;
+}
+/* ================================================================
+   THE PUBLICATION — A7 geometry and reusable components
+   ================================================================
+   All sizes inside the page use cqw (1% of page width) or em.
+   A 5 mm inset on a 74.25 mm-wide A7 page = 6.734cqw.
+   The page's data-page attribute identifies exceptional layouts.
+*/
+:root {
+  --zine-page-width: 74.25mm;
+  --zine-page-height: 105mm;
+  --zine-safe-inset: 6.734cqw;
+  --zine-space-1: 1.2cqw;
+  --zine-space-2: 2.1cqw;
+  --zine-space-3: 2.3cqw;
+  --zine-space-4: 3cqw; /* breathing room before/after specimen sections */
+  /* Six absolute page-relative type sizes. Avoid nested em scaling. */
+  --zine-type-body: 4.25cqw; /* reference size */
+  --zine-type-display: calc(var(--zine-type-body) * 1.5);
+  --zine-type-specimen: calc(var(--zine-type-body) * 1.1);
+  --zine-type-small: calc(var(--zine-type-body) * 0.8);
+  --zine-type-meta: calc(var(--zine-type-body) * 0.7);
+  --zine-type-micro: calc(var(--zine-type-body) * 0.6);
+  --zine-ink: var(--paper-text);
+  --zine-rule: var(--paper-heading-rule);
+  --zine-bg-highlight: #ebebeb;
+  /* filter colours */
+  --filter-black: #000000;
+  --filter-dark: #222222;
+}
+.zine-page {
+  width: min(calc(50% - 4px), calc(70.714dvh - 175px));
+  aspect-ratio: 74.25 / 105;
+  min-width: 0;
+  background: var(--paper-bg);
+  color: var(--zine-ink);
+  border: 1px solid var(--paper-border);
+  border-radius: 0.125rem;
+  box-shadow: var(--paper-shadow);
+  container-type: inline-size;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+.zine-frame {
+  position: absolute;
+  inset: 0;
+  padding: var(--zine-safe-inset);
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  gap: var(--zine-space-1);
+  font-family: var(--font-zine-body);
+  font-size: var(--zine-type-body);
+  line-height: 1.3;
+}
+.zine-header,
+.zine-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--zine-space-1);
+  font-family: var(--font-zine-meta);
+  font-size: var(--zine-type-meta);
+  letter-spacing: 0.045em;
+  font-weight: 400;
+  text-transform: uppercase;
+}
+.zine-header {
+  padding-bottom: var(--zine-space-1);
+  border-bottom: 0.08em solid var(--paper-footer-rule);
+}
+.zine-footer {
+  padding-top: var(--zine-space-1);
+  border-top: 0.08em solid var(--paper-footer-rule);
+}
+.zine-heading {
+  margin: 0;
+  font: inherit;
+  font-weight: 400;
+  text-transform: uppercase;
+}
+.zine-folio {
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+}
+.zine-footer-title {
+  text-transform: uppercase;
+}
+
+/* Shared content typography: direct headings, ordinary prose and examples. */
+.zine-content {
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  gap: var(--zine-space-3);
+  overflow-wrap: anywhere;
+  overflow: hidden; /* containment only: don't use as a substitute for fit checks */
+}
+.zine-content > h3 {
+  margin: var(--zine-space-3) 0 var(--zine-space-4);
+  font-family: var(--font-zine-display);
+  font-size: calc(var(--zine-type-body) * 1.7);
+  font-weight: 600;
+  line-height: 1.08;
+  letter-spacing: 0.015em;
+}
+.zine-content > p,
+.zine-content section > p {
+  margin: 0;
+}
+.zine-prose {
+  font-size: var(--zine-type-small);
+  line-height: 1.35;
+}
+.zine-annotation {
+  font-size: var(--zine-type-small);
+  line-height: 1.35;
+}
+.zine-specimen,
+.zine-test-option {
+  margin: 0;
+  font-family: var(--font-zine-display);
+  font-size: var(--zine-type-specimen);
+  font-weight: 600;
+  line-height: 1.2;
+}
+/* Shared specimen grouping */
+.zine-specimen-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55cqw;
+  padding-bottom: var(--zine-space-3);
+  border-bottom: 0.08em dashed var(--paper-footer-rule);
+}
+/* First specimen: separate from preceding content */
+.zine-specimen-group:first-of-type {
+  margin-top: var(--zine-space-4);
+  padding-top: var(--zine-space-3);
+  border-top: 0.08em dashed var(--paper-footer-rule);
+}
+/* Last specimen: separate from following content */
+.zine-specimen-group:last-of-type {
+  margin-bottom: var(--zine-space-4);
+}
+.zine-specimen {
+  padding-block: var(--zine-space-2);
+  border-bottom: 0.08em dashed var(--paper-footer-rule);
+}
+.zine-test-option {
+  display: flex;
+  align-items: baseline;
+  gap: 1.5cqw;
+}
+.zine-choice-letter {
+  flex: 0 0 2ch;
+  font-family: var(--font-zine-meta);
+  font-size: var(--zine-type-meta);
+  font-weight: 400;
+  line-height: 1.4;
+}
+.zine-specimen-label {
+  font-family: var(--font-zine-meta);
+  font-size: var(--zine-type-meta);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+/* ================================================================
+   PAGE 1 — Cover
+   ================================================================ */
+
+.zine-page[data-page="1"] .zine-content {
+  position: relative;
+}
+/* Generated document title */
+.zine-page[data-page="1"] h3 {
+  font-size: calc(var(--zine-type-body) * 2.05);
+  line-height: 1.1;
+  letter-spacing: 0.015em;
+  overflow-wrap: normal;
+  word-break: normal;
+  margin-bottom: var(--zine-space-3);
+}
+.zine-page[data-page="1"] h3 > span {
+  display: block;
+}
+
+/* ================================================================
+   PAGE 2 — The Test
+   ================================================================ */
+
+.zine-page[data-page="2"] .zine-annotation {
+  font-size: var(--zine-type-meta);
+}
+
+/* ================================================================
+   PAGE 4 — Fixed adjective hierarchy and compact answer key
+   ================================================================ */
+
+/* Page 4 — Adjective hierarchy */
+.zine-hierarchy {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr) max-content;
+  align-items: stretch;
+  gap: 1cqw;
+  width: 85%;
+  margin-inline: auto;
+  margin: var(--zine-space-4) auto;
+}
+.zine-hierarchy > span {
+  font-family: var(--font-zine-meta);
+  font-size: var(--zine-type-small);
+  white-space: nowrap;
+  color: var(--paper-muted);
+}
+
+.zine-hierarchy > span:first-child {
+  align-self: start;
+  padding: 0.7cqw 0 0.55cqw;
+}
+.zine-hierarchy > span:last-child {
+  align-self: end;
+  padding: 0.7cqw 0 0.55cqw;
+}
+.zine-hierarchy ol {
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+  list-style: none;
+  counter-reset: adjective;
+}
+.zine-hierarchy li {
+  display: grid;
+  grid-template-columns: 5.5ch 1fr;
+  align-items: center;
+  column-gap: 1.5cqw;
+  min-height: 5cqw;
+  padding: 0.7cqw 1.5cqw 0.55cqw 5cqw;
+  border-bottom: 0.1em dashed var(--paper-footer-rule);
+  counter-increment: adjective;
+  font-family: var(--font-zine-display);
+  font-weight: 600;
+  font-size: var(--zine-type-small);
+  line-height: 1.2;
+  text-align: left;
+}
+.zine-hierarchy li:first-child {
+  border-top: 0.1em dashed var(--paper-footer-rule);
+}
+.zine-hierarchy li::before {
+  content: counter(adjective, decimal-leading-zero);
+  font-family: var(--font-zine-meta);
+  color: var(--paper-muted);
+  font-size: var(--zine-type-meta);
+  text-align: left;
+  line-height: 1.2;
+  font-weight: normal;
+}
+.zine-answer-key {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1.5cqw;
+  font-family: var(--font-zine-meta);
+  font-size: var(--zine-type-meta);
+}
+.zine-answer-key > span:first-child {
+  font-weight: 600;
+  margin-right: 1cqw;
+}
+.zine-answer-key > span:not(:first-child) {
+  border: 0.08em solid var(--paper-footer-rule);
+  padding: 0.8cqw 1.5cqw 0.5cqw;
+}
+
+/* ================================================================
+   PAGE 5 — Classification / vertical layout
+   ================================================================ */
+
+.zine-page[data-page="5"] .zine-content {
+  gap: var(--zine-space-3);
+}
+.zine-p5-item {
+  display: flex;
+  flex-direction: column;
+  gap: var(--zine-space-1);
+}
+.zine-p5-noun {
+  margin: 0;
+  font-family: var(--font-zine-display);
+  font-size: var(--zine-type-specimen);
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+/* dynamic layouts */
+
+/* shared layout (vertical) */
+.zine-p5-classification {
+  margin-bottom: var(--zine-space-2);
+}
+.zine-p5-list {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.zine-p5-list li {
+  display: grid;
+  grid-template-columns: 5.5ch minmax(0, 1fr) auto;
+  align-items: baseline;
+  column-gap: 1.5cqw;
+  min-height: 5cqw;
+  padding: 0.7cqw 5cqw 0.55cqw;
+  border-bottom: 0.08em dashed var(--paper-footer-rule);
+}
+.zine-p5-list li:first-child {
+  border-top: 0.08em dashed var(--paper-footer-rule);
+}
+/* diagonal layout */
+.zine-p5-diagonal li {
+  --step: 0;
+  --offset: calc(var(--step) * 5cqw);
+  box-sizing: border-box;
+  width: calc(100% - var(--offset));
+  margin-inline-start: var(--offset);
+  padding-left: 0;
+  grid-template-columns: max-content max-content max-content;
+  column-gap: 0;
+}
+.zine-p5-diagonal .zine-p5-word,
+.zine-p5-diagonal .zine-p5-number,
+.zine-p5-diagonal .zine-p5-category {
+  grid-row: 1;
+}
+.zine-p5-diagonal .zine-p5-word {
+  grid-column: 1;
+}
+.zine-p5-diagonal .zine-p5-number {
+  grid-column: 2;
+  margin-inline-start: 3cqw;
+}
+.zine-p5-diagonal .zine-p5-number::after {
+  content: "/";
+  padding-left: 1cqw;
+}
+.zine-p5-diagonal .zine-p5-category {
+  grid-column: 3;
+  margin-inline-start: 1cqw;
+}
+.zine-p5-diagonal li:nth-child(2) {
+  --step: 1;
+}
+.zine-p5-diagonal li:nth-child(3) {
+  --step: 2;
+}
+.zine-p5-diagonal li:nth-child(4) {
+  --step: 3;
+}
+.zine-p5-diagonal li:nth-child(5) {
+  --step: 4;
+}
+.zine-p5-diagonal li:nth-child(6) {
+  --step: 5;
+}
+/* grid layout */
+.zine-p5-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 1.5cqw;
+  row-gap: 1.5cqw;
+  align-items: stretch;
+}
+.zine-p5-grid li,
+.zine-p5-grid li:last-child {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-areas:
+    "word word"
+    "number category";
+  align-content: center;
+  align-items: baseline;
+  column-gap: 1cqw;
+  row-gap: 0.3cqw;
+  box-sizing: border-box;
+  min-width: 0;
+  min-height: 0;
+  width: auto;
+  margin: 0;
+  padding: 1.2cqw 1.5cqw;
+  border: none;
+  /* border-left: 2px solid var(--paper-muted); */
+  background: var(--zine-bg-highlight);
+}
+.zine-p5-grid li:first-child {
+  border: none;
+  /* border-left: 2px solid var(--paper-muted); */
+}
+.zine-p5-grid .zine-p5-number::after {
+  content: "/";
+  padding-left: 1cqw;
+}
+.zine-p5-grid .zine-p5-word {
+  grid-area: word;
+  overflow-wrap: anywhere;
+}
+.zine-p5-grid .zine-p5-number {
+  grid-area: number;
+}
+.zine-p5-grid .zine-p5-category {
+  grid-area: category;
+  text-align: left;
+  min-width: 0;
+}
+
+/* arrows */
+.zine-p5-grid {
+  --p5-grid-gap: 2cqw;
+  column-gap: var(--p5-grid-gap);
+  row-gap: 2.9cqw;
+}
+.zine-p5-grid li {
+  position: relative;
+}
+.zine-p5-grid li:nth-child(odd):not(:last-child)::after {
+  content: "─";
+  position: absolute;
+  left: 100%;
+  top: 50%;
+  width: 2cqw;
+  transform: translateY(-50%);
+  font-family: var(--font-zine-meta);
+  font-size: var(--zine-type-meta);
+  font-weight: normal;
+  line-height: 1;
+  text-align: center;
+  color: var(--paper-muted);
+  pointer-events: none;
+}
+.zine-p5-grid li:nth-child(2)::after,
+.zine-p5-grid li:nth-child(4)::after {
+  content: "┌─────────────────────────┘";
+  position: absolute;
+  top: 100%;
+  left: calc(-100% - var(--p5-grid-gap));
+  width: calc(200% + var(--p5-grid-gap));
+  height: 3.1cqw;
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  white-space: pre;
+  font-family: var(--font-zine-meta);
+  font-size: var(--zine-type-meta);
+  font-weight: normal;
+  line-height: 1;
+  color: var(--paper-muted);
+  pointer-events: none;
+  overflow: hidden;
+}
+
+/*  list content */
+.zine-p5-number {
+  font-family: var(--font-zine-meta);
+  font-size: var(--zine-type-meta);
+  color: var(--paper-muted);
+  line-height: 1.2;
+}
+.zine-p5-word {
+  min-width: 0;
+  font-family: var(--font-zine-display);
+  font-size: var(--zine-type-small);
+  font-weight: 600;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+.zine-p5-category {
+  font-family: var(--font-zine-meta);
+  font-size: var(--zine-type-meta);
+  color: var(--paper-muted);
+  line-height: 1.2;
+  text-align: right;
+}
+/* full phrase */
+.zine-p5-reconstructed {
+  display: flex;
+  flex-direction: column;
+  gap: var(--zine-space-1);
+}
+.zine-p5-reconstructed .zine-specimen {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font-size: var(--zine-type-specimen);
+  line-height: 1.25;
+}
+
+/* ================================================================
+   PAGE 6 — Transposition
+   ================================================================ */
+
+/* Temporary: reference now appears inside the diagram */
+.zine-page[data-page="6"] .zine-p6-reference {
+  display: none;
+}
+
+.zine-page[data-page="6"] .zine-content {
+  gap: var(--zine-space-3);
+}
+.zine-p6-reference {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55cqw;
+}
+.zine-p6-reference-phrase {
+  margin: 0;
+  font-family: var(--font-zine-display);
+  font-size: var(--zine-type-specimen);
+  font-weight: 600;
+  line-height: 1.25;
+}
+/* Complete diagram: determiner | adjectives | noun */
+.zine-p6-diagram {
+  display: grid;
+  grid-template-columns: 5cqw 1.5cqw minmax(0, 1fr) 1.5cqw 8cqw;
+  column-gap: 1.5cqw;
+  row-gap: 0;
+  align-items: center;
+  min-width: 0;
+  margin-block: var(--zine-space-4);
+}
+/* Square brackets spanning all three arrangements */
+.zine-p6-bracket {
+  align-self: stretch;
+  grid-row: 1 / 5;
+  box-sizing: border-box;
+  min-height: 0;
+  border-color: var(--paper-footer-rule);
+  border-style: solid;
+  border-width: 0;
+}
+.zine-p6-bracket-left {
+  grid-column: 2;
+  border-width: 0.08em 0 0.08em 0.08em;
+}
+.zine-p6-bracket-right {
+  grid-column: 4;
+  border-width: 0.08em 0.08em 0.08em 0;
+}
+/* dashed bottom borders */
+.zine-p6-row + .zine-p6-row {
+  border-top: 0.08em dashed var(--paper-footer-rule);
+  margin-top: var(--zine-space-3);
+  padding-top: var(--zine-space-3);
+}
+/* Shared words framing all four adjective sequences */
+.zine-p6-determiner,
+.zine-p6-noun {
+  align-self: center;
+  font-family: var(--font-zine-display);
+  font-size: var(--zine-type-small);
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+.zine-p6-determiner {
+  grid-column: 1;
+  grid-row: 1 / 5;
+  text-align: left;
+}
+.zine-p6-noun {
+  grid-column: 5;
+  grid-row: 1 / 5;
+  text-align: right;
+}
+/* Four stacked adjective arrangements */
+.zine-p6-row {
+  grid-column: 3;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3.3cqw;
+}
+.zine-p6-row[data-operation="reference"] {
+  gap: 1cqw;
+}
+/* Operation name and inversion count */
+.zine-p6-row-heading {
+  display: flex;
+  justify-content: flex-start;
+  align-items: baseline;
+  flex-wrap: wrap;
+  column-gap: 0.8ch;
+  row-gap: 0;
+  min-width: 0;
+  font-family: var(--font-zine-meta);
+  font-size: var(--zine-type-meta);
+  font-weight: normal;
+  line-height: 1.2;
+  text-transform: uppercase;
+  color: var(--paper-text);
+}
+.zine-p6-row-label {
+  min-width: 0;
+}
+.zine-p6-row-count {
+  white-space: nowrap;
+}
+.zine-p6-row-separator {
+  flex-shrink: 0;
+}
+/* Four equally sized adjective blocks */
+.zine-p6-blocks {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  --p6-block-gap: 0.9cqw;
+  gap: var(--p6-block-gap);
+  min-width: 0;
+  position: relative;
+  --p6-arrow-y: -1.8cqw;
+}
+.zine-p6-block {
+  display: flex;
+  position: relative;
+  isolation: isolate;
+  justify-content: center;
+  align-items: center;
+  min-width: 0;
+  min-height: 6cqw;
+  padding: 0.5cqw 0.2cqw;
+  border: 0.08em solid var(--paper-footer-rule);
+  /* clip path set-up for right-angle borders */
+  --corner: 0.45em;
+  --notch: 0.08em;
+  backface-visibility: hidden;
+  transform: translateZ(0);
+  clip-path: polygon(
+    /* Top edge */ 0 0,
+    var(--corner) 0,
+    var(--corner) var(--notch),
+    calc(100% - var(--corner)) var(--notch),
+    calc(100% - var(--corner)) 0,
+    100% 0,
+    /* Right edge */ 100% var(--corner),
+    calc(100% - var(--notch)) var(--corner),
+    calc(100% - var(--notch)) calc(100% - var(--corner)),
+    100% calc(100% - var(--corner)),
+    100% 100%,
+    /* Bottom edge */ calc(100% - var(--corner)) 100%,
+    calc(100% - var(--corner)) calc(100% - var(--notch)),
+    var(--corner) calc(100% - var(--notch)),
+    var(--corner) 100%,
+    0 100%,
+    /* Left edge */ 0 calc(100% - var(--corner)),
+    var(--notch) calc(100% - var(--corner)),
+    var(--notch) var(--corner),
+    0 var(--corner)
+  );
+  font-family: var(--font-zine-display);
+  font-size: var(--zine-type-small);
+  font-weight: 600;
+  line-height: 1.15;
+  text-align: center;
+  background: transparent;
+  overflow-wrap: anywhere;
+}
+.zine-p6-block-word {
+  position: relative;
+  z-index: 1;
+}
+.zine-p6-block.is-shift-1 .zine-p6-block-word {
+  box-sizing: border-box;
+  width: calc(100% - 2cqw);
+  max-width: 100%;
+  padding-inline: 0;
+  background: var(--paper-bg);
+  text-align: center;
+  white-space: nowrap;
+}
+/* Positions that differ from the reference */
+.zine-p6-block.is-shift-1 {
+  clip-path: none;
+  background: repeating-linear-gradient(
+    -45deg,
+    transparent 0 8px,
+    color-mix(in srgb, var(--paper-footer-rule) 50%, transparent) 8px 9px
+  );
+  print-color-adjust: exact;
+  -webkit-print-color-adjust: exact;
+}
+.zine-p6-block.is-shift-far {
+  background: var(--zine-bg-highlight);
+  border: none;
+  clip-path: none;
+}
+
+/* inversion styles ⭠ ⭢ ⭤ ⮂ */
+
+/* 1-inv (swap) */
+.zine-p6-row[data-operation="swap-1-2"] .zine-p6-block:nth-child(1)::after,
+.zine-p6-row[data-operation="swap-2-3"] .zine-p6-block:nth-child(2)::after,
+.zine-p6-row[data-operation="swap-3-4"] .zine-p6-block:nth-child(3)::after {
+  content: "┌── ⭤ ──┐";
+  position: absolute;
+  left: calc(100% + var(--p6-block-gap) / 2);
+  top: var(--p6-arrow-y);
+  transform: translate(-50%, -50%);
+  font-family: var(--font-zine-meta);
+  font-size: var(--zine-type-small);
+  font-weight: normal;
+  line-height: 1;
+  letter-spacing: 0;
+  color: var(--paper-muted);
+  white-space: nowrap;
+  pointer-events: none;
+}
+/* 3-inv (distant swap) */
+.zine-p6-row[data-operation="swap-1-3"] .zine-p6-block:nth-child(1)::after,
+.zine-p6-row[data-operation="swap-2-4"] .zine-p6-block:nth-child(2)::after {
+  content: "┌────── ⭤ ──────┐";
+  position: absolute;
+  left: calc(150% + var(--p6-block-gap));
+  top: var(--p6-arrow-y);
+  transform: translate(-50%, -50%);
+  font-family: var(--font-zine-meta);
+  font-size: var(--zine-type-small);
+  font-weight: normal;
+  line-height: 1;
+  letter-spacing: 0;
+  color: var(--paper-muted);
+  white-space: nowrap;
+  pointer-events: none;
+}
+/* 3-inv (single-word movement) */
+.zine-p6-row[data-operation="move-1-to-4"] .zine-p6-blocks::after,
+.zine-p6-row[data-operation="move-4-to-1"] .zine-p6-blocks::after {
+  position: absolute;
+  left: 50%;
+  top: var(--p6-arrow-y);
+  transform: translate(-50%, -50%);
+  font-family: var(--font-zine-meta);
+  font-size: var(--zine-type-small);
+  font-weight: normal;
+  line-height: 1;
+  letter-spacing: 0;
+  color: var(--paper-muted);
+  white-space: nowrap;
+  pointer-events: none;
+}
+.zine-p6-row[data-operation="move-1-to-4"] .zine-p6-blocks::after {
+  content: "┌────── ⭢ ────── ⭢ ──────┐";
+  padding-right: 2.5em;
+}
+.zine-p6-row[data-operation="move-4-to-1"] .zine-p6-blocks::after {
+  content: "┌────── ⭠ ─────── ⭠ ──────┐";
+  padding-left: 2.5em;
+}
+/* 6-inv (reversed) */
+.zine-p6-row[data-operation="reverse"] .zine-p6-blocks::after {
+  content: "┌───────────── ⮂ ─────────────┐";
+  position: absolute;
+  left: 50%;
+  top: var(--p6-arrow-y);
+  transform: translate(-50%, -50%);
+  font-family: var(--font-zine-meta);
+  font-size: var(--zine-type-small);
+  font-weight: normal;
+  line-height: 1;
+  letter-spacing: 0;
+  color: var(--paper-muted);
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+/* ================================================================
+   PAGE 7 — Linguistic complications
+   ================================================================ */
+
+.contrastive-emphasis {
+  text-decoration: solid underline currentcolor 0.12em;
+}
+.zine-page[data-page="7"] .zine-annotation {
+  font-size: var(--zine-type-meta);
+}
+.zine-field-note {
+  align-self: center;
+  width: 84%;
+  margin-block: auto;
+  padding: var(--zine-space-2);
+  border: 0.08em solid var(--paper-footer-rule);
+  background: repeating-linear-gradient(
+    -45deg,
+    transparent 0 8px,
+    color-mix(in srgb, var(--paper-footer-rule) 50%, transparent) 8px 9px
+  );
+  white-space: pre-line;
+}
+.zine-field-note-inner {
+  display: flex;
+  flex-direction: column;
+  gap: var(--zine-space-2);
+  padding: var(--zine-space-3);
+  background: var(--paper-bg);
+}
+.zine-field-note-inner > p {
+  margin: 0;
+  font-size: var(--zine-type-meta);
+  line-height: 1.3;
+}
+
+/* ================================================================
+   PAGE 8 — Quick reference and colophon
+   ================================================================ */
+
+.zine-page[data-page="8"] .zine-content {
+  gap: var(--zine-space-2);
+}
+.zine-page[data-page="8"] .zine-content > h3 {
+  margin-bottom: var(--zine-space-1);
+}
+/* Quick-reference panel */
+.zine-back-reference {
+  display: flex;
+  flex-direction: column;
+  gap: var(--zine-space-2);
+  padding-block: var(--zine-space-3);
+  border-top: 0.08em dashed var(--paper-footer-rule);
+  border-bottom: 0.08em dashed var(--paper-footer-rule);
+  margin-block: var(--zine-space-2);
+}
+.zine-back-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: category;
+}
+.zine-back-list li {
+  counter-increment: category;
+  min-width: 0;
+  font-family: var(--font-zine-display);
+  font-weight: 600;
+  font-size: var(--zine-type-small);
+  line-height: 1.2;
+}
+.zine-back-list li::before {
+  content: counter(category, decimal-leading-zero);
+  font-family: var(--font-zine-meta);
+  font-weight: normal;
+  font-size: var(--zine-type-meta);
+  color: var(--paper-muted);
+}
+/* running index layout */
+.zine-back-stacked {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: baseline;
+  gap: var(--zine-space-1) var(--zine-space-2);
+  width: 95%;
+  margin-inline: auto;
+}
+.zine-back-stacked li {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.5ch;
+  white-space: nowrap;
+  padding: 0;
+  border: 0;
+}
+.zine-back-stacked li:not(:last-child)::after {
+  content: "·";
+  margin-left: 0.7ch;
+  color: var(--paper-text);
+}
+.zine-back-stacked::before {
+  content: "‹det›";
+}
+.zine-back-stacked::after {
+  content: "‹noun›";
+}
+.zine-back-stacked::before,
+.zine-back-stacked::after {
+  font-family: var(--font-zine-meta);
+  font-size: var(--zine-type-small);
+  color: var(--paper-muted);
+  white-space: nowrap;
+}
+
+/* Colophon */
+.zine-back-colophon {
+  display: flex;
+  flex-direction: column;
+  gap: var(--zine-space-1);
+  margin-top: var(--zine-space-1);
+}
+.zine-back-detail {
+  display: grid;
+  grid-template-columns: 22% minmax(0, 1fr);
+  align-items: baseline;
+  font-size: var(--zine-type-micro);
+  line-height: 1.25;
+}
+.zine-back-detail > span:first-child {
+  text-transform: uppercase;
+  color: var(--paper-muted);
+}
+.zine-back-detail a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 0.12em;
+}
+.zine-back-detail > :last-child {
+  overflow-wrap: anywhere;
+}
+.zine-back-disclaimer {
+  margin: 0;
+  font-family: var(--font-zine-meta);
+  font-size: var(--zine-type-micro);
+  line-height: 1.2;
+  color: var(--paper-muted);
+}
+
+/* Debug guide is entirely inside the physical page. It does not print.
+   Future edge art can deliberately use .zine-page rather than .zine-frame. */
+.show-zine-guides .zine-frame {
+  outline: 1px dashed var(--focus-ring);
+  outline-offset: calc(-1 * var(--zine-safe-inset));
+}
+.reader-navigation {
+  display: grid;
+  grid-template-columns: 7rem minmax(3.5rem, auto) 7rem;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(0.5rem, 3vw, 2rem);
+}
+.reader-navigation .app-button {
+  font-size: 0.875rem;
+  white-space: nowrap;
+}
+.reader-counter {
+  min-width: 0;
+  text-align: center;
+  font-size: 0.875rem;
+}
+.app-footer {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  margin-top: auto;
+  padding-top: 1rem;
+  border-top: 0.1875rem solid var(--app-accent);
+  font-size: 0.8125rem;
+  letter-spacing: 0;
+  color: var(--app-text);
+  position: relative;
+}
+.app-footer::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.2rem;
+  width: 100%;
+  height: 0.1rem;
+  border-radius: 0.05rem;
+  background: var(--app-accent);
+  z-index: -1;
+}
+.footer-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+}
+.footer-secondary {
+  font-size: 0.8125rem;
+  color: var(--app-muted);
+}
+.app-footer a {
+  text-underline-offset: 0.15em;
+}
+#edition-reference {
+  font-size: inherit;
+  font-weight: 600;
+  letter-spacing: 0.015em;
+  overflow-wrap: anywhere;
+}
+/* print button */
+.reader-toolbar {
+  position: relative;
+  width: 100%;
+  padding-bottom: 1rem;
+}
+.print-edition-button,
+.photocopy-toggle {
+  position: absolute;
+  top: calc(50% - 0.5rem);
+  transform: translateY(-50%);
+  font-size: 0.875rem;
+  white-space: nowrap;
+}
+.print-edition-button {
+  right: 0;
+}
+.photocopy-toggle {
+  left: 0;
+}
+.photocopy-toggle[aria-pressed="true"] {
+  background: var(--control-hover);
+}
+.photocopy-toggle[aria-pressed="true"]:hover {
+  background: var(--control-hover);
+}
+.app-button.primary {
+  background: var(--control-primary-bg);
+  color: var(--control-primary-text);
+  border-color: var(--control-primary-bg);
+}
+.app-button.primary:hover {
+  background: var(--control-primary-hover);
+}
+
+/* ================================================================
+   About modal
+   ================================================================ */
+
+.footer-info-link {
+  appearance: none;
+  border: 0;
+  padding: 0;
+  background: none;
+  color: var(--app-muted);
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  cursor: pointer;
+}
+.footer-info-link:hover {
+  color: var(--app-text);
+}
+.footer-info-link:focus-visible {
+  outline: 2px solid var(--app-accent);
+  outline-offset: 4px;
+  border-radius: 2px;
+}
+/* About dialog */
+.info-dialog {
+  position: fixed;
+  width: min(39rem, calc(100% - 2rem));
+  max-height: min(85dvh, 48rem);
+  margin: auto;
+  padding: 0;
+  overflow: hidden;
+  background: #fff;
+  color: var(--app-text);
+  font-family: var(--font-ui);
+  border: 1px solid var(--paper-border);
+  border-radius: 0.5rem;
+  box-shadow: var(--dialog-shadow);
+}
+.info-dialog::backdrop {
+  background: var(--dialog-backdrop);
+  backdrop-filter: blur(2px);
+}
+.info-dialog[open] {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+/* header & close */
+.info-dialog-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-shrink: 0;
+  padding: 1.25rem 1.5rem;
+  background: var(--app-bg);
+}
+.info-dialog-header h2 {
+  position: relative;
+  margin: 0;
+  font-size: 1.15rem;
+  font-weight: 700;
+  line-height: 1.35;
+}
+.info-dialog-close {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
+  border: 0;
+  border-radius: 0.25rem;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 1.5rem;
+  line-height: 1;
+  cursor: pointer;
+}
+.info-dialog-close:hover {
+  background: #f0f2f8;
+}
+.info-dialog-close:focus-visible {
+  outline: 2px solid #a8bce8;
+  outline-offset: 2px;
+}
+/* scrollable content */
+.info-dialog-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 1.5rem;
+  font-size: 1rem;
+  line-height: 1.65;
+}
+.info-dialog-body section + section {
+  margin-top: 2.5rem;
+}
+.info-dialog-body h3 {
+  margin: 0 0 0.5rem;
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+.info-dialog-body p {
+  margin: 0;
+}
+.info-dialog-body p + p {
+  margin-top: 0.75rem;
+}
+.info-fold-steps {
+  margin: 1rem 0;
+  padding-left: 1.75rem;
+}
+.info-fold-steps li {
+  padding-left: 0.25rem;
+  margin-bottom: 0.65rem;
+}
+.info-fold-steps li::marker {
+  color: var(--app-muted);
+  font-weight: 700;
+}
+.info-dialog-body a {
+  color: var(--app-muted);
+  text-decoration: underline;
+  text-decoration-thickness: auto;
+  text-underline-offset: 0.15em;
+}
+.info-dialog-body a:hover {
+  color: var(--app-text);
+}
+.info-control {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.2em;
+  padding: 0.3em 0.5em;
+  border: 1px solid var(--control-border);
+  border-radius: 0.3rem;
+  background: var(--control-bg);
+  color: var(--control-text);
+  font-size: 0.875em;
+  font-weight: 600;
+  line-height: 1.35;
+  white-space: nowrap;
+  vertical-align: baseline;
+}
+.info-control.primary {
+  background: var(--control-primary-bg);
+  border-color: var(--control-primary-bg);
+  color: var(--control-primary-text);
+}
+.info-edition-actions {
+  list-style: none;
+  margin: 1rem 0 0;
+  padding: 0;
+  display: grid;
+  gap: 0.65rem;
+}
+.info-edition-actions li {
+  display: grid;
+  grid-template-columns: 8rem minmax(0, 1fr);
+  align-items: center;
+  gap: 0.75rem;
+}
+.info-edition-actions .info-control {
+  justify-content: center;
+  box-sizing: border-box;
+}
+.info-dialog cite {
+  font-style: italic;
+}
+.info-dialog em {
+  font-weight: 700;
+}
+
+/* ================================================================
+   Media Queries
+   ================================================================ */
+
+/* Page filters — screen only */
+@media screen {
+  /* paper background */
+  .zine-page,
+  .zine-field-note-inner,
+  .zine-p6-block.is-shift-1 .zine-p6-block-word {
+    background-color: #ffffff;
+    background-image:
+      linear-gradient(rgb(255 255 255 / 0.3), rgb(255 255 255 / 0.3)),
+      url("../assets/paper-texture.svg");
+    background-repeat: no-repeat;
+    background-size:
+      100% 100%,
+      600px 850px;
+    background-position: left top;
+  }
+  .zine-page[data-page="2"],
+  .zine-page[data-page="4"],
+  .zine-page[data-page="6"],
+  .zine-page[data-page="8"] {
+    background-position: right bottom;
+  }
+  /* photocopy filter */
+  body.photocopy-on ::selection {
+    background-color: #141414;
+    color: #eeeeee;
+  }
+  /* Keep SVG filter definitions out of document layout. */
+  body > svg[aria-hidden="true"] {
+    position: absolute;
+    width: 0;
+    height: 0;
+    overflow: hidden;
+  }
+  body.photocopy-on .zine-frame {
+    filter: var(--page-xerox-filter, url("#xerox"));
+    color: var(--filter-black);
+    --paper-text: var(--filter-black);
+    --paper-muted: var(--filter-black);
+    transform-origin: center;
+    rotate: 0.15deg;
+  }
+  body.photocopy-on .zine-frame,
+  body.photocopy-on .zine-frame *,
+  body.photocopy-on .zine-frame *::before,
+  body.photocopy-on .zine-frame *::after {
+    border-color: var(--filter-dark);
+  }
+  body.photocopy-on .zine-frame .zine-p5-classification,
+  body.photocopy-on .zine-frame .zine-p5-classification *,
+  body.photocopy-on .zine-frame .zine-hierarchy,
+  body.photocopy-on .zine-frame .zine-hierarchy *,
+  body.photocopy-on .zine-frame .zine-hierarchy *::before,
+  body.photocopy-on .zine-frame .zine-hierarchy *::after {
+    border-color: #555555;
+  }
+  .zine-p6-block.is-shift-1,
+  .zine-field-note {
+    background: repeating-linear-gradient(-45deg, #ffffff 0 8.25px, #e9e9e9 8.25px 9.75px);
+  }
+  body.photocopy-on .zine-p6-block.is-shift-far {
+    background: #888888;
+    border: 0.075em solid #555555;
+  }
+  body.photocopy-on .zine-p6-block.is-shift-1 {
+    background: #cccccc;
+    border: 0.075em solid #888888;
+  }
+  body.photocopy-on .zine-field-note {
+    background: #eeeeee;
+    border-color: #444444;
+  }
+  body.photocopy-on .zine-p6-block.is-shift-1 .zine-p6-block-word,
+  body.photocopy-on .zine-field-note-inner {
+    background: none;
+  }
+  body.photocopy-on .zine-frame .zine-p5-grid li {
+    background: #f4f4f4;
+    border: 0.075rem solid #222222;
+  }
+  body.photocopy-on .zine-field-note .zine-specimen-label {
+    background-color: #171717;
+    color: #eeeeee;
+    padding: 0.15em 0 0 0.3em;
+  }
+  body.photocopy-on .has-print-defect .low-toner-streak {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 15;
+    mix-blend-mode: screen;
+    background: linear-gradient(
+      90deg,
+      transparent 65%,
+      rgba(255, 255, 255, 0.45) 68.5%,
+      rgba(255, 255, 255, 0.72) 70%,
+      rgba(255, 255, 255, 0.72) 71%,
+      rgba(255, 255, 255, 0.4) 73%,
+      transparent 77%
+    );
+  }
+  /* override */
+  body.photocopy-off .zine-frame,
+  body.photocopy-off .is-shift-1 .zine-p6-block-word,
+  body.photocopy-off .is-shift-far .zine-p6-block-word,
+  body.photocopy-off .zine-field-note-inner > p {
+    filter: none;
+  }
+}
+/* mobile breakpoint */
+@media (max-width: 650px) {
+  .app-shell {
+    padding: 0.75rem 1rem;
+  }
+  .header-seed-actions {
+    display: flex;
+    flex-wrap: wrap;
+  }
+  .header-seed-actions input {
+    flex: 1 1 100%;
+  }
+  .header-seed-actions .app-button {
+    flex: 1 1 0;
+  }
+  .booklet-stage {
+    padding: 12px 0 14px;
+  }
+  /* On single-page screens the one page can use nearly all reader width. */
+  .zine-page {
+    width: min(100%, calc(70.714dvh - 138px));
+  }
+  /* stack seed controls */
+  .app-header {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .header-seed-form {
+    flex-basis: 100%;
+    align-items: flex-start;
+  }
+  .header-seed-actions {
+    justify-content: flex-start;
+  }
+  /* avoid print button & toggle overlap */
+
+  .reader-toolbar {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-areas:
+      "navigation navigation"
+      "photocopy print";
+    column-gap: 0.75rem;
+    row-gap: 0.75rem;
+  }
+  .reader-navigation {
+    grid-area: navigation;
+    width: 100%;
+  }
+  .photocopy-toggle,
+  .print-edition-button {
+    position: static;
+    transform: none;
+  }
+  .photocopy-toggle {
+    grid-area: photocopy;
+    justify-self: start;
+  }
+  .print-edition-button {
+    grid-area: print;
+    justify-self: end;
+  }
+  /* modal */
+  .info-dialog {
+    width: calc(100% - 1.5rem);
+    max-height: calc(100dvh - 1.5rem);
+  }
+  .info-dialog-header {
+    padding: 1rem 1.25rem;
+  }
+  .info-dialog-body {
+    padding: 1.25rem;
+  }
+}
+
+/* Small landscape screens: prioritise legibility over fitting page height. */
+@media (max-width: 950px) and (orientation: landscape) and (max-height: 500px) {
+  .zine-page {
+    width: min(100%, 320px);
+  }
+}

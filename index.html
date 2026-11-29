@@ -1,0 +1,538 @@
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="color-scheme" content="light" />
+    <meta name="theme-color" content="#f7f8fc" />
+    <title>Adjective Disorder: A Proc-Gen Grammar Zine</title>
+    <meta
+      name="description"
+      content="A generative eight-page mini-zine exploring the curious rules of English adjective order. Create a unique edition, experiment with language, and print your own copy."
+    />
+    <meta property="og:title" content="Adjective Disorder" />
+    <meta property="og:locale" content="en_GB" />
+    <meta
+      property="og:description"
+      content="A generative mini-zine exploring the curious rules of English adjective order. Create, read and print your own edition."
+    />
+    <meta property="og:type" content="website" />
+    <!-- Favicons -->
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+    <link rel="icon" type="image/x-icon" href="assets/favicon.ico" />
+    <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png" />
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/print.css" />
+    <!-- Javascript -->
+    <script defer src="js/lib/tracery.min.js"></script>
+    <script defer src="js/lib/indefinite-article.js"></script>
+    <script defer src="js/grammar.js"></script>
+    <script defer src="js/generator.js"></script>
+    <script defer src="js/edition-data.js"></script>
+    <script defer src="js/reader.js"></script>
+    <script defer src="js/info.js"></script>
+    <script defer src="js/print.js"></script>
+  </head>
+  <body class="photocopy-off">
+    <div class="app-shell">
+      <header class="app-header">
+        <div class="app-heading">
+          <div class="app-eyebrow">Experimental linguistic publication</div>
+          <h1>Adjective Disorder</h1>
+          <p>A field guide to the order of things we already know.</p>
+        </div>
+        <form id="seed-form" class="header-seed-form" aria-label="Edition generation">
+          <div class="header-seed-actions">
+            <input
+              id="seed"
+              name="seed"
+              type="text"
+              maxlength="40"
+              aria-label="Edition code"
+              autocomplete="off"
+              spellcheck="false"
+              inputmode="text"
+              title="Enter an edition number to recreate it"
+            />
+            <button class="app-button primary" type="button" id="new-edition">
+              <span aria-hidden="true">↻</span> New edition
+            </button>
+            <button class="app-button" type="submit">
+              <span aria-hidden="true">↵</span> Load edition
+            </button>
+          </div>
+        </form>
+      </header>
+
+      <main id="main-content">
+        <section class="reader" aria-label="Zine booklet reader">
+          <div class="booklet-stage" id="booklet-stage">
+            <div class="booklet" id="booklet" aria-live="polite" aria-atomic="true"></div>
+          </div>
+          <div class="reader-toolbar">
+            <button
+              class="app-button photocopy-toggle"
+              id="photocopy-toggle"
+              type="button"
+              aria-pressed="false"
+            >
+              Photocopy effect: Off
+            </button>
+            <nav class="reader-navigation" aria-label="Booklet pagination">
+              <button class="app-button" id="previous" type="button" title="Previous (Left Arrow)">
+                ← Previous
+              </button>
+              <span class="reader-counter" id="reader-counter" aria-live="off">1 / 5</span>
+              <button class="app-button" id="next" type="button" title="Next (Right Arrow)">
+                Next →
+              </button>
+            </nav>
+            <button
+              class="app-button primary print-edition-button"
+              id="print-edition"
+              type="button"
+              title="Print or save this edition as a PDF"
+            >
+              <span aria-hidden="true">↓</span> Print edition
+            </button>
+          </div>
+        </section>
+      </main>
+
+      <footer class="app-footer">
+        <div class="footer-row">
+          <span>Adjective Disorder</span>
+          <span id="edition-reference"></span>
+        </div>
+        <div class="footer-row footer-secondary">
+          <span>
+            <button
+              type="button"
+              class="footer-info-link"
+              id="open-info"
+              aria-haspopup="dialog"
+              aria-controls="info-dialog"
+            >
+              About
+            </button>
+            •
+            <a href="https://lukehall.co" target="_blank" rel="noopener noreferrer"
+              >Luke Hall</a
+            ></span
+          >
+          <span>Eight pages • One sheet of A4</span>
+        </div>
+      </footer>
+
+      <dialog id="info-dialog" class="info-dialog" aria-labelledby="info-title">
+        <div class="info-dialog-header">
+          <h2 id="info-title">About Adjective Disorder</h2>
+          <button
+            type="button"
+            id="close-info"
+            class="info-dialog-close"
+            aria-label="Close information panel"
+          >
+            ×
+          </button>
+        </div>
+        <div class="info-dialog-body">
+          <section aria-labelledby="info-about-title">
+            <h3 id="info-about-title">The idea</h3>
+            <p>
+              <em>Adjective Disorder</em> is a small, generative zine about the surprisingly
+              particular order in which English speakers use adjectives. Many of us can recognise
+              when a description sounds unusual, even if we'd struggle to explain why.
+            </p>
+            <p>
+              The zine explores patterns in how English is used, rather than explaining how it
+              <em>should</em> be used. It draws on a commonly taught model of adjective order (see
+              <a
+                href="https://www.bbc.co.uk/learningenglish/english/features/learning-english-grammar/260217"
+                target="_blank"
+                rel="noopener noreferrer"
+                >BBC Learning English</a
+              >), but everyday language isn't always so neatly organised. Categories can overlap,
+              context and emphasis can change what sounds natural, and some of the words involved
+              aren't adjectives at all; they're
+              <a
+                href="https://learnenglish.britishcouncil.org/free-resources/grammar/english-grammar-reference/noun-modifiers"
+                target="_blank"
+                rel="noopener noreferrer"
+                >other kinds of modifiers</a
+              >. With only eight tiny pages, this is just one way of making sense of these patterns,
+              but there's plenty of room to experiment.
+            </p>
+            <p>
+              For a more in-depth discussion, listen to Lingthusiasm's
+              <cite>The happy fun big adjective</cite>
+              <a
+                href="https://lingthusiasm.com/post/627014557132603392/lingthusiasm-episode-47-the-happy-fun-big"
+                target="_blank"
+                rel="noopener noreferrer"
+                >podcast episode</a
+              >.
+            </p>
+          </section>
+
+          <section aria-labelledby="info-editions-title">
+            <h3 id="info-editions-title">Editions</h3>
+            <p>
+              Each edition is assembled using a generative grammar that selects, shuffles and
+              recombines adjectives, nouns, examples and explanations. The underlying structure
+              stays the same, but the content changes, producing a huge number of possible
+              variations, some more successful than others!
+            </p>
+            <p>
+              Every edition has its own code, which determines what gets generated. The same code
+              will always produce the same edition, so you can return to one you liked or send
+              someone its URL.
+            </p>
+            <ul class="info-edition-actions">
+              <li>
+                <span class="info-control primary">
+                  <span aria-hidden="true">↻</span> New edition
+                </span>
+                <span>Generate a new variation.</span>
+              </li>
+              <li>
+                <span class="info-control"> <span aria-hidden="true">↵</span> Load edition </span>
+                <span>Enter an existing code to recreate an edition.</span>
+              </li>
+              <li>
+                <span class="info-control primary">
+                  <span aria-hidden="true">↓</span> Print edition
+                </span>
+                <span>Print the current edition or save it as a PDF.</span>
+              </li>
+            </ul>
+          </section>
+
+          <section aria-labelledby="info-print-title">
+            <h3 id="info-print-title">Print and fold</h3>
+            <p>
+              Print your edition on a single sheet of A4 paper, in landscape orientation. Use 100%
+              scale, print on one side only, with browser headers and footers disabled. You'll need
+              a pair of scissors.
+            </p>
+            <p>
+              The simulated paper and photocopy effects stay on screen. The printed edition leaves
+              those imperfections to your printer.
+            </p>
+            <ol class="info-fold-steps">
+              <li>
+                <strong>Make the first folds.</strong>
+                Bring the two short edges of the paper together and fold it in half. Unfold, then
+                fold each short edge inwards to meet in the centre, like a concertina. Unfold again.
+              </li>
+              <li>
+                <strong>Fold in the other direction.</strong>
+                Bring the two long edges together, flatten the paper in half lengthways, then
+                unfold. You should now have eight equal rectangular sections.
+              </li>
+              <li>
+                <strong>Find the cutting line.</strong>
+                Look for the long fold running across the middle of the sheet. You'll need to cut
+                along its central section only, between just the two central pages on each side.
+              </li>
+              <li>
+                <strong>Cut the slit.</strong>
+                Fold the paper in half again, bringing the short edges together. Carefully cut along
+                the central section identified in step 3, through both layers of paper. Unfold the
+                sheet.
+              </li>
+              <li>
+                <strong>Make the booklet shape.</strong>
+                Bring the long edges together again, then pinch the pages at each side together and
+                gently push the two short ends towards each other. The cut should open into a
+                diamond shape. Continue pushing until the paper forms a cross of four folded
+                sections.
+              </li>
+              <li>
+                <strong>Finish the booklet.</strong>
+                Fold and flatten all the sections together into a booklet, arranging the front and
+                back covers on the outside. Press the folds firmly to help it hold its shape.
+              </li>
+            </ol>
+            <p>
+              For illustrated instructions, check out this meta-zine on
+              <a
+                href="https://www.tumblr.com/lingthusiasm/828757527296622592/how-to-fold-your-mini-zine-a-lingthusiasm-zine"
+                target="_blank"
+                rel="noopener noreferrer"
+                >How to Fold a Mini-Zine</a
+              >.
+            </p>
+          </section>
+
+          <section aria-labelledby="info-credits-title">
+            <h3 id="info-credits-title">Credits</h3>
+            <p>
+              Luke Hall is a Bristol-based data analyst and creative coder with an interest in
+              language, procedural generation and information design.
+            </p>
+            <p>
+              <em>Adjective Disorder</em> was created for the Lingthusiasm
+              <a
+                href="https://lingthusiasm.com/post/829947863269294080/announcing-the-linguistics-zine-challenge"
+                target="_blank"
+                rel="noopener noreferrer"
+                >2026 Linguistics Zine Challenge</a
+              >, celebrating the podcast's tenth anniversary.
+            </p>
+            <p>
+              More projects and experiments at
+              <a href="https://lukehall.co" target="_blank" rel="noopener noreferrer">lukehall.co</a
+              >.
+            </p>
+            <p>
+              I'm not a linguist. Any grammatical or spelling errors are entirely deliberate, but
+              you can always reach me by
+              <a href="mailto:badjectives@lukehall.co">email</a>.
+            </p>
+          </section>
+        </div>
+      </dialog>
+    </div>
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      width="0"
+      height="0"
+      aria-hidden="true"
+      focusable="false"
+    >
+      <defs>
+        <filter
+          id="xerox"
+          x="-5%"
+          y="-5%"
+          width="110%"
+          height="110%"
+          color-interpolation-filters="sRGB"
+        >
+          <!-- 1. Flatten onto pure white paper -->
+          <feFlood flood-color="#ffffff" result="whitePaper" />
+          <feMerge result="onPaper">
+            <feMergeNode in="whitePaper" />
+            <feMergeNode in="SourceGraphic" />
+          </feMerge>
+          <!-- 2. Convert to grayscale -->
+          <feColorMatrix in="onPaper" type="saturate" values="0" result="gray" />
+          <!-- 2b. Patchy Drum Ghosting -->
+          <feOffset in="gray" dx="1.5" dy="65" y="75" result="clippedGhost" />
+          <feFlood flood-color="#ffffff" result="ghostPaper" />
+          <feMerge result="shiftedGhost">
+            <feMergeNode in="ghostPaper" />
+            <feMergeNode in="clippedGhost" />
+          </feMerge>
+          <feComponentTransfer in="shiftedGhost" result="faintGhost">
+            <feFuncR type="linear" slope="0.14" intercept="0.86" />
+          </feComponentTransfer>
+          <feTurbulence
+            type="fractalNoise"
+            baseFrequency="0.008"
+            numOctaves="2"
+            seed="42"
+            stitchTiles="stitch"
+            result="ghostMaskRaw"
+          />
+          <feColorMatrix in="ghostMaskRaw" type="saturate" values="0" result="ghostMaskGray" />
+          <feComponentTransfer in="ghostMaskGray" result="ghostMask">
+            <feFuncR type="linear" slope="4.5" intercept="-1.3" />
+          </feComponentTransfer>
+          <feBlend in="faintGhost" in2="ghostMask" mode="screen" result="patchyGhost" />
+          <feBlend in="gray" in2="patchyGhost" mode="multiply" result="grayWithGhost" />
+          <!-- 3. Noise maps -->
+          <feTurbulence
+            type="fractalNoise"
+            baseFrequency="1.15"
+            numOctaves="2"
+            stitchTiles="stitch"
+            result="ditherRaw"
+          />
+          <feColorMatrix in="ditherRaw" type="saturate" values="0" result="ditherGray" />
+          <feComponentTransfer in="ditherGray" result="ditherScreen">
+            <feFuncR type="linear" slope="2.6" intercept="-0.8" />
+          </feComponentTransfer>
+          <feTurbulence
+            type="fractalNoise"
+            baseFrequency="0.75"
+            numOctaves="3"
+            stitchTiles="stitch"
+            result="fineRaw"
+          />
+          <feColorMatrix in="fineRaw" type="saturate" values="0" result="fineNoise" />
+          <feTurbulence
+            type="fractalNoise"
+            baseFrequency="0.32"
+            numOctaves="3"
+            stitchTiles="stitch"
+            result="chunkyRaw"
+          />
+          <feColorMatrix in="chunkyRaw" type="saturate" values="0" result="chunkyNoise" />
+          <!-- Broad pooled blotting vs. ink-starved patches -->
+          <feTurbulence
+            type="fractalNoise"
+            baseFrequency="0.015"
+            numOctaves="2"
+            stitchTiles="stitch"
+            result="poolRaw"
+          />
+          <feColorMatrix in="poolRaw" type="saturate" values="0" result="poolNoise" />
+          <!-- Subtle horizontal drum roller streaks -->
+          <feTurbulence
+            type="fractalNoise"
+            baseFrequency="0.004 0.18"
+            numOctaves="2"
+            stitchTiles="stitch"
+            result="streakRaw"
+          />
+          <feColorMatrix in="streakRaw" type="saturate" values="0" result="rollerStreaks" />
+          <!-- Large rare toner clumps -->
+          <feTurbulence
+            type="fractalNoise"
+            baseFrequency="0.14"
+            numOctaves="2"
+            seed="7"
+            stitchTiles="stitch"
+            result="bigDustRaw"
+          />
+          <feColorMatrix in="bigDustRaw" type="saturate" values="0" result="bigDustGray" />
+          <feComponentTransfer in="bigDustGray" result="bigDustStretched">
+            <feFuncR type="linear" slope="1" intercept="-0.172" />
+          </feComponentTransfer>
+          <feComponentTransfer in="bigDustStretched" result="bigDust">
+            <feFuncR type="discrete" tableValues="0 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1" />
+          </feComponentTransfer>
+          <!-- Fine frequent toner dust -->
+          <feTurbulence
+            type="fractalNoise"
+            baseFrequency="0.65"
+            numOctaves="2"
+            seed="19"
+            stitchTiles="stitch"
+            result="smallDustRaw"
+          />
+          <feColorMatrix in="smallDustRaw" type="saturate" values="0" result="smallDustGray" />
+          <feComponentTransfer in="smallDustGray" result="smallDustStretched">
+            <feFuncR type="linear" slope="1" intercept="-0.22" />
+          </feComponentTransfer>
+          <feComponentTransfer in="smallDustStretched" result="smallDust">
+            <feFuncR type="discrete" tableValues="0 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1" />
+          </feComponentTransfer>
+          <!-- 4. Stepper-motor horizontal micro-shear -->
+          <feTurbulence
+            type="fractalNoise"
+            baseFrequency="0.002 0.85"
+            numOctaves="1"
+            seed="3"
+            stitchTiles="stitch"
+            result="shearRaw"
+          />
+          <feColorMatrix in="shearRaw" type="saturate" values="0" result="shearMap" />
+
+          <!-- =================================================================== -->
+          <!-- TRACK A: 16-Stop B&W Toner Stipple (#000 through #fff 1-to-1)       -->
+          <!-- =================================================================== -->
+          <feComposite
+            in="grayWithGhost"
+            in2="rollerStreaks"
+            operator="arithmetic"
+            k1="0"
+            k2="1.0"
+            k3="0.08"
+            k4="-0.04"
+            result="streakedGray"
+          />
+          <!-- Exact 16 stops: #000 #111 #222 #333 #444 #555 #666 #777 #888 #999 #aaa #bbb #ccc #ddd #eee #fff -->
+          <feComponentTransfer in="streakedGray" result="curvedGray">
+            <feFuncR
+              type="table"
+              tableValues="0 0.545 0.585 0.615 0.64 0.654 0.668 0.683 0.697 0.711 0.725 0.739 0.754 0.768 0.782 1"
+            />
+          </feComponentTransfer>
+          <!-- Combine curved gray with dither screen -->
+          <feComposite
+            in="curvedGray"
+            in2="ditherScreen"
+            operator="arithmetic"
+            k1="0"
+            k2="0.75"
+            k3="0.50"
+            k4="-0.20"
+            result="dithered"
+          />
+          <!-- Clean 50% B&W threshold -->
+          <feComponentTransfer in="dithered" result="tonalTrack">
+            <feFuncR type="discrete" tableValues="0 1" />
+          </feComponentTransfer>
+          <!-- =================================================================== -->
+          <!-- TRACK B: Distressed Text & Lines (16 stops: #111 & #222 protected)  -->
+          <!-- =================================================================== -->
+          <feGaussianBlur in="grayWithGhost" stdDeviation="0.34" result="softInk" />
+          <!-- Only #000 ink enters Track B; #111 (stop 1) and #222 (stop 2) stay 1.0 -->
+          <feComponentTransfer in="softInk" result="normalizedInk">
+            <feFuncR type="table" tableValues="0 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1" />
+          </feComponentTransfer>
+          <feDisplacementMap
+            in="normalizedInk"
+            in2="chunkyNoise"
+            scale="2.4"
+            xChannelSelector="R"
+            yChannelSelector="G"
+            result="warpedInk"
+          />
+          <feComposite
+            in="warpedInk"
+            in2="poolNoise"
+            operator="arithmetic"
+            k1="0"
+            k2="1.0"
+            k3="0.48"
+            k4="-0.24"
+            result="pooledInk"
+          />
+          <feComposite
+            in="pooledInk"
+            in2="fineNoise"
+            operator="arithmetic"
+            k1="0"
+            k2="1.15"
+            k3="0.28"
+            k4="-0.14"
+            result="speckledInk"
+          />
+          <!-- Slightly higher threshold (4/6) keeps #000 text weight full -->
+          <feComponentTransfer in="speckledInk" result="edgeTrack">
+            <feFuncR type="discrete" tableValues="0 0 0 0 1 1" />
+          </feComponentTransfer>
+          <!-- =================================================================== -->
+          <!-- COMBINE & FINALIZE                                                  -->
+          <!-- =================================================================== -->
+          <feBlend in="tonalTrack" in2="edgeTrack" mode="multiply" result="combined" />
+          <feBlend in="combined" in2="bigDust" mode="multiply" result="withBigDust" />
+          <feBlend in="withBigDust" in2="smallDust" mode="multiply" result="withDust" />
+          <!-- Apply horizontal-only scan jitter (yChannelSelector="A" keeps vertical alignment locked) -->
+          <feDisplacementMap
+            in="withDust"
+            in2="shearMap"
+            scale="1.8"
+            xChannelSelector="R"
+            yChannelSelector="A"
+            result="sheared"
+          />
+          <!-- Broadcast processed Red channel to Green and Blue + knock out white to transparent -->
+          <feColorMatrix
+            in="sheared"
+            type="matrix"
+            values="1 0 0 0 0
+            1 0 0 0 0
+            1 0 0 0 0
+            -1 0 0 0 1"
+          />
+        </filter>
+      </defs>
+    </svg>
+  </body>
+</html>

@@ -1,0 +1,196 @@
+/* A4 single-cut mini-zine imposition. Screen reader remains untouched. */
+#print-sheet {
+  display: none;
+}
+
+@media print {
+  @page {
+    size: A4 landscape;
+    margin: 0;
+  }
+  html,
+  body {
+    width: auto;
+    height: auto;
+    margin: 0;
+    padding: 0;
+  }
+  body {
+    background: #fff;
+  }
+  body > svg[aria-hidden="true"] {
+    display: none !important;
+  }
+  .app-shell {
+    display: none !important;
+  }
+  #print-sheet {
+    display: grid !important;
+    grid-template-columns: repeat(4, 74.25mm);
+    grid-template-rows: repeat(2, 105mm);
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 297mm;
+    height: 210mm;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+  #print-sheet .zine-page {
+    display: block;
+    box-sizing: border-box;
+    width: 74.25mm !important;
+    min-width: 74.25mm;
+    max-width: 74.25mm;
+    height: 105mm !important;
+    aspect-ratio: auto;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    margin: 0;
+    padding: 0;
+    break-inside: avoid;
+    page-break-inside: avoid;
+    transform-origin: center;
+  }
+  #print-sheet .zine-page.print-rotated {
+    transform: rotate(180deg);
+  }
+  #print-sheet .zine-frame {
+    inset: 0;
+  }
+  /* fix for rendering issue with transparent background hatching */
+  #print-sheet .zine-p6-block.is-shift-1,
+  #print-sheet .zine-field-note {
+    background: repeating-linear-gradient(-45deg, #ffffff 0 4.125px, #e9e9e9 4.125px 4.875px);
+  }
+}
+
+/* Print-only physical equivalents for the zine CSS cqw measurements.
+   Derived from style.css for a 74.25mm A7 panel (1cqw = 0.7425mm).
+   Regenerate this block if the publication adds/changes cqw-based declarations. */
+@media print {
+  :root {
+    --zine-page-width: 74.25mm;
+    --zine-page-height: 105mm;
+    --zine-safe-inset: 4.999995mm;
+    --zine-space-1: 0.891mm;
+    --zine-space-2: 1.55925mm;
+    --zine-space-3: 1.70775mm;
+    --zine-space-4: 2.2275mm;
+    --zine-type-body: 3.155625mm;
+    --zine-type-display: calc(var(--zine-type-body) * 1.5);
+    --zine-type-specimen: calc(var(--zine-type-body) * 1.1);
+    --zine-type-small: calc(var(--zine-type-body) * 0.8);
+    --zine-type-meta: calc(var(--zine-type-body) * 0.7);
+    --zine-type-micro: calc(var(--zine-type-body) * 0.6);
+  }
+  .zine-specimen-group {
+    gap: 0.408375mm;
+    padding-bottom: var(--zine-space-3);
+  }
+  .zine-test-option {
+    gap: 1.11375mm;
+  }
+  .zine-hierarchy {
+    gap: 0.7425mm;
+    margin: var(--zine-space-4) auto;
+  }
+  .zine-hierarchy > span:first-child {
+    padding: 0.51975mm 0 0.408375mm;
+  }
+  .zine-hierarchy > span:last-child {
+    padding: 0.51975mm 0 0.408375mm;
+  }
+  .zine-hierarchy li {
+    column-gap: 1.11375mm;
+    min-height: 3.7125mm;
+    padding: 0.51975mm 1.11375mm 0.408375mm 3.7125mm;
+    font-size: var(--zine-type-small);
+  }
+  .zine-answer-key {
+    gap: 1.11375mm;
+    font-size: var(--zine-type-meta);
+  }
+  .zine-answer-key > span:first-child {
+    margin-right: 0.7425mm;
+  }
+  .zine-answer-key > span:not(:first-child) {
+    padding: 0.594mm 1.11375mm 0.37125mm;
+  }
+  .zine-p5-list li {
+    column-gap: 1.11375mm;
+    min-height: 3.7125mm;
+    padding: 0.51975mm 3.7125mm 0.408375mm;
+  }
+  .zine-p5-diagonal li {
+    --step: 0;
+    --offset: calc(var(--step) * 3.7125mm);
+    width: calc(100% - var(--offset));
+    margin-inline-start: var(--offset);
+  }
+  .zine-p5-diagonal .zine-p5-number {
+    margin-inline-start: 2.2275mm;
+  }
+  .zine-p5-diagonal .zine-p5-number::after {
+    padding-left: 0.7425mm;
+  }
+  .zine-p5-diagonal .zine-p5-category {
+    margin-inline-start: 0.7425mm;
+  }
+  .zine-p5-grid li,
+  .zine-p5-grid li:last-child {
+    column-gap: 0.7425mm;
+    row-gap: 0.22275mm;
+    padding: 0.891mm 1.11375mm;
+  }
+  .zine-p5-grid .zine-p5-number::after {
+    padding-left: 0.7425mm;
+  }
+  .zine-p5-grid {
+    --p5-grid-gap: 1.485mm;
+    column-gap: var(--p5-grid-gap);
+    row-gap: 2.15325mm;
+  }
+  .zine-p5-grid li:nth-child(odd):not(:last-child)::after {
+    width: 1.485mm;
+    font-size: var(--zine-type-meta);
+  }
+  .zine-p5-grid li:nth-child(2)::after,
+  .zine-p5-grid li:nth-child(4)::after {
+    left: calc(-100% - var(--p5-grid-gap));
+    width: calc(200% + var(--p5-grid-gap));
+    height: 2.30175mm;
+    font-size: var(--zine-type-meta);
+  }
+  .zine-p6-reference {
+    gap: 0.408375mm;
+  }
+  .zine-p6-diagram {
+    grid-template-columns: 3.7125mm 1.11375mm minmax(0, 1fr) 1.11375mm 5.94mm;
+    column-gap: 1.11375mm;
+    margin-block: var(--zine-space-4);
+  }
+  .zine-p6-row {
+    gap: 2.45025mm;
+  }
+  .zine-p6-row[data-operation="reference"] {
+    gap: 0.7425mm;
+  }
+  .zine-p6-blocks {
+    --p6-block-gap: 0.66825mm;
+    gap: var(--p6-block-gap);
+    --p6-arrow-y: -1.3365mm;
+  }
+  .zine-p6-block {
+    min-height: 4.455mm;
+    padding: 0.37125mm 0.1485mm;
+    font-size: var(--zine-type-small);
+  }
+  .zine-p6-block.is-shift-1 .zine-p6-block-word {
+    width: calc(100% - 1.485mm);
+  }
+}
