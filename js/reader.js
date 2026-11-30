@@ -287,7 +287,7 @@ function renderClassification(edition) {
     el(
       "p",
       "zine-annotation",
-      "The adjectives follow the expected order. Their collective necessity remains unproven.", // ${String(data.count).padStart(2, "0")}
+      "The adjectives follow the expected order. Their necessity remains unproven.", // ${String(data.count).padStart(2, "0")}
     ),
   );
   return main;

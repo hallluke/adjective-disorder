@@ -1474,6 +1474,7 @@ h1::after {
   body.photocopy-on ::selection {
     background-color: #141414;
     color: #eeeeee;
+    text-decoration-color: currentColor;
   }
   /* Keep SVG filter definitions out of document layout. */
   body > svg[aria-hidden="true"] {
