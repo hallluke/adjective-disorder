@@ -101,9 +101,11 @@
   --font-ui:
     "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial,
     sans-serif;
-  --font-zine-body: "Courier Prime Code Numerals", "Courier Prime", "Courier New", monospace;
+  --font-zine-body:
+    "Courier Prime Code Numerals", "Courier Prime", "Courier New", "Zine Symbols", monospace;
   --font-zine-display: "Zilla Slab", Georgia, serif;
-  --font-zine-meta: "Courier Prime Code Numerals", "Courier Prime", "Courier New", monospace;
+  --font-zine-meta:
+    "Courier Prime Code Numerals", "Courier Prime", "Courier New", "Zine Symbols", monospace;
 }
 /* Website shell and controls. Publication rules begin below. */
 :root {
@@ -474,7 +476,7 @@ h1::after {
   margin: var(--zine-space-4) auto;
 }
 .zine-hierarchy > span {
-  font-family: "Zine Symbols", var(--font-zine-meta);
+  font-family: var(--font-zine-meta);
   font-size: var(--zine-type-small);
   white-space: nowrap;
   color: var(--paper-muted);
@@ -971,7 +973,7 @@ h1::after {
   left: calc(100% + var(--p6-block-gap) / 2);
   top: var(--p6-arrow-y);
   transform: translate(-50%, -50%);
-  font-family: "Zine Symbols", var(--font-zine-meta);
+  font-family: var(--font-zine-meta);
   font-size: var(--zine-type-small);
   font-weight: normal;
   line-height: 1;
@@ -988,7 +990,7 @@ h1::after {
   left: calc(150% + var(--p6-block-gap));
   top: var(--p6-arrow-y);
   transform: translate(-50%, -50%);
-  font-family: "Zine Symbols", var(--font-zine-meta);
+  font-family: var(--font-zine-meta);
   font-size: var(--zine-type-small);
   font-weight: normal;
   line-height: 1;
@@ -1004,7 +1006,7 @@ h1::after {
   left: 50%;
   top: var(--p6-arrow-y);
   transform: translate(-50%, -50%);
-  font-family: "Zine Symbols", var(--font-zine-meta);
+  font-family: var(--font-zine-meta);
   font-size: var(--zine-type-small);
   font-weight: normal;
   line-height: 1;
@@ -1028,7 +1030,7 @@ h1::after {
   left: 50%;
   top: var(--p6-arrow-y);
   transform: translate(-50%, -50%);
-  font-family: "Zine Symbols", var(--font-zine-meta);
+  font-family: var(--font-zine-meta);
   font-size: var(--zine-type-small);
   font-weight: normal;
   line-height: 1;
