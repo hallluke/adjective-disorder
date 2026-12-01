@@ -37,19 +37,29 @@
 }
 @font-face {
   font-family: "Courier Prime Code Numerals";
-  src: url("../assets/fonts/CourierPrimeCode-Regular.ttf") format("truetype");
+  src: url("../assets/fonts/CourierPrimeCode-Numerals.woff2") format("woff2");
   font-style: normal;
   font-weight: 700;
   font-display: swap;
   unicode-range: U+0030-0039; /* Targets 0-9 only */
 }
+
 @font-face {
   font-family: "Zine Symbols";
-  src: url("../assets/fonts/NotoSansSymbols2-Regular.ttf") format("truetype");
+  src: url("../assets/fonts/ZineSymbols.woff2") format("woff2");
   font-style: normal;
   font-weight: 400;
   font-display: block;
-  unicode-range: U+2B64, U+2B82, U+2B60, U+2B62, U+21A6; /* only ⭤ ⮂ ⭠ ⭢ ↦ */
+  unicode-range: U+2B60, U+2B62, U+2B64, U+2B82; /* only ⭤ ⮂ ⭠ ⭢ */
+}
+
+@font-face {
+  font-family: "Zine Symbols";
+  src: url("../assets/fonts/ZineMath.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400;
+  font-display: block;
+  unicode-range: U+21A6; /* only ↦ */
 }
 
 /* Website and publication colour systems are intentionally separate. */
